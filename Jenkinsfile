@@ -9,21 +9,22 @@ pipeline {
         }
         stage('2. Permission') {
             steps {
-                // 맥/리눅스 빌드 서버를 위해 권한 부여
                 sh 'chmod +x ./gradlew'
             }
         }
         stage('3. Build') {
             steps {
-                // Gradle 빌드 실행
-                sh './gradlew clean build'
+                shContext: './gradlew clean build'
             }
         }
-    }
+    } // 👈 stages 블록이 여기서 끝납니다.
 
-    post {
+    post { // 👈 post는 stages와 같은 레벨에 있어야 합니다.
         success {
             echo '🎉 Jenkins Build Success!'
+        }
+        failure {
+            echo '❌ Build Failed!'
         }
     }
 }
